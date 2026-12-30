@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>Library MS</h2>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button onclick="showPage('books')">Books</button>
+        <button onclick="showPage('students')">Students</button>
+        <button onclick="showPage('issues')">Issue / Return</button>
+    </aside>
+
+    <main class="main">
+        <h1>Library Management System</h1>
+
+        <section id="dashboard" class="page">
+            <h2>Dashboard</h2>
+            <div class="stats">
+                <div>Total Books: <b id="total-books">0</b></div>
+                <div>Total Students: <b id="total-students">0</b></div>
+                <div>Issued Books: <b id="issued-books">0</b></div>
+            </div>
+        </section>
+
+        <section id="books" class="page hidden">
+            <h2>Manage Books</h2>
+
+            <form id="book-form">
+                <input id="book-title" placeholder="Book Title" required>
+                <input id="book-author" placeholder="Author" required>
+                <input id="book-category" placeholder="Category" required>
+                <input id="book-copies" type="number" min="1" placeholder="Total Copies" required>
+                <button type="submit">Add Book</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Available</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="books-table"></tbody>
+            </table>
+        </section>
+
+        <section id="students" class="page hidden">
+            <h2>Manage Students</h2>
+
+            <form id="student-form">
+                <input id="student-name" placeholder="Student Name" required>
+                <input id="student-email" type="email" placeholder="Email" required>
+                <input id="student-department" placeholder="Department" required>
+                <button type="submit">Add Student</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="students-table"></tbody>
+            </table>
+        </section>
+
+        <section id="issues" class="page hidden">
+            <h2>Issue Book</h2>
+
+            <form id="issue-form">
+                <select id="issue-book" required></select>
+                <select id="issue-student" required></select>
+                <input id="due-date" type="date" required>
+                <button type="submit">Issue Book</button>
+            </form>
+
+            <h2>Issue Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="issues-table"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
